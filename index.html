@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2c">
+  <meta name="description" content="Organizá tu amigo invisible navideño con exclusiones y códigos privados.">
+  <title>Amigo Invisible · Navidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow snow-one" aria-hidden="true"></div>
+  <div class="snow snow-two" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Amigo Invisible Navidad, inicio">
+      <span class="brand-icon" aria-hidden="true">✦</span>
+      <span>Navidad<span class="brand-light"> secreta</span></span>
+    </a>
+    <span class="header-tag">AMIGO INVISIBLE</span>
+  </header>
+
+  <main class="container">
+    <section id="organizerView" class="view">
+      <div class="hero">
+        <div class="eyebrow"><span></span> EDICIÓN NAVIDEÑA</div>
+        <h1>Un regalo,<br><em>un secreto.</em></h1>
+        <p class="hero-copy">Organizá el sorteo, agregá exclusiones y repartí códigos privados. Cada persona verá solamente a quién le toca regalar.</p>
+        <div class="hero-decoration" aria-hidden="true">
+          <span class="ornament ornament-a">✳</span>
+          <span class="ornament ornament-b">✧</span>
+          <span class="ornament ornament-c">✦</span>
+        </div>
+      </div>
+
+      <div class="notice notice-info">
+        <span class="notice-icon" aria-hidden="true">ⓘ</span>
+        <p><strong>Importante:</strong> publicá primero esta carpeta en Netlify y creá el sorteo desde la dirección online definitiva. Todos usarán ese mismo enlace y cada participante necesitará su propio código.</p>
+      </div>
+
+      <section class="panel" aria-labelledby="participantsTitle">
+        <div class="section-heading">
+          <div class="step-number">01</div>
+          <div>
+            <h2 id="participantsTitle">Participantes</h2>
+            <p>Un nombre por línea. Podés agregar o quitar personas.</p>
+          </div>
+        </div>
+        <label class="field-label" for="participantsInput">Lista de participantes</label>
+        <textarea id="participantsInput" rows="8" spellcheck="false">Ana
+Carlitos
+Papá
+Agus
+Nahuel
+Vale
+Naza
+T. Mary</textarea>
+        <div class="field-foot">
+          <span id="participantsCount">8 participantes</span>
+          <span>Mínimo 2 · máximo 60</span>
+        </div>
+        <button id="prepareExclusions" class="button button-secondary button-full" type="button">
+          Configurar exclusiones <span aria-hidden="true">→</span>
+        </button>
+        <p id="participantsError" class="form-error" role="alert" hidden></p>
+      </section>
+
+      <section id="exclusionsPanel" class="panel" aria-labelledby="exclusionsTitle" hidden>
+        <div class="section-heading">
+          <div class="step-number">02</div>
+          <div>
+            <h2 id="exclusionsTitle">Exclusiones</h2>
+            <p>Marcá quién NO puede regalarle a cada persona.</p>
+          </div>
+        </div>
+        <div class="notice notice-soft">
+          <span class="notice-icon" aria-hidden="true">↳</span>
+          <p>Ejemplo: si marcás a Carlitos en la tarjeta de Ana, Ana no podrá sacar a Carlitos. La exclusión es de una sola dirección; marcá también la inversa si hace falta. Nadie puede regalarse a sí mismo.</p>
+        </div>
+        <div id="exclusionCards" class="exclusion-list"></div>
+        <div class="draw-actions">
+          <button id="createDraw" class="button button-primary button-full" type="button">
+            <span aria-hidden="true">🎁</span> Crear sorteo privado
+          </button>
+          <p id="drawStatus" class="status-text" aria-live="polite"></p>
+          <p id="drawError" class="form-error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section id="resultsPanel" class="panel results-panel" aria-labelledby="resultsTitle" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <div class="section-heading results-heading">
+          <div>
+            <div class="eyebrow eyebrow-green">SORTEO CREADO</div>
+            <h2 id="resultsTitle">¡Todo listo!</h2>
+            <p>Repartí el mismo enlace y el código individual de cada participante.</p>
+          </div>
+        </div>
+        <div class="share-box">
+          <label class="field-label" for="shareUrl">Enlace del sorteo</label>
+          <div class="copy-line">
+            <input id="shareUrl" type="text" readonly aria-label="Enlace del sorteo">
+            <button id="copyLink" class="button button-dark" type="button">Copiar</button>
+          </div>
+          <p class="hint">Todos entran por este enlace. El código determina qué resultado pueden ver.</p>
+        </div>
+        <div class="codes-header">
+          <div>
+            <h3>Códigos individuales</h3>
+            <p>Enviá cada código solamente a su dueño.</p>
+          </div>
+          <span id="codeCount" class="count-pill">8 códigos</span>
+        </div>
+        <div id="codesList" class="codes-list"></div>
+        <div class="code-actions">
+          <button id="downloadCodes" class="button button-primary button-full" type="button">Descargar lista de códigos</button>
+          <button id="copyAllCodes" class="button button-secondary button-full" type="button">Copiar todos los códigos</button>
+        </div>
+        <div class="notice notice-warning">
+          <span class="notice-icon" aria-hidden="true">!</span>
+          <p><strong>Guardá esta lista ahora.</strong> Por privacidad, los códigos no se vuelven a mostrar si cerrás o recargás esta pantalla. Podés descargarla para conservarla.</p>
+        </div>
+        <button id="newDraw" class="text-button" type="button">Crear otro sorteo</button>
+      </section>
+      <footer class="page-footer">Hecho para compartir la magia de la Navidad <span aria-hidden="true">✦</span></footer>
+    </section>
+
+    <section id="participantView" class="view participant-view" hidden>
+      <div class="participant-hero">
+        <div class="gift-icon" aria-hidden="true">🎁</div>
+        <div class="eyebrow"><span></span> TU SORPRESA TE ESPERA</div>
+        <h1>¿Quién te<br><em>tocó?</em></h1>
+        <p>Ingresá el código privado que te compartieron para descubrir a quién tenés que regalarle.</p>
+      </div>
+      <form id="codeForm" class="panel code-panel">
+        <label class="field-label" for="accessCode">Tu código personal</label>
+        <input id="accessCode" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="01-XXXX-XXXX-XXXX-XXXX" maxlength="24" required>
+        <p class="hint">El código distingue mayúsculas y minúsculas automáticamente, pero no hace falta escribir los guiones.</p>
+        <button id="revealButton" class="button button-primary button-full" type="submit">Descubrir mi amigo invisible</button>
+        <p id="codeError" class="form-error" role="alert" hidden></p>
+      </form>
+      <section id="revealPanel" class="panel reveal-panel" hidden aria-live="polite">
+        <div class="reveal-confetti" aria-hidden="true">✦ ✧ ✦</div>
+        <p class="eyebrow eyebrow-green">TU AMIGO INVISIBLE ES</p>
+        <h2 id="recipientName" class="recipient-name"></h2>
+        <p class="reveal-message">¡Que empiece la misión secreta! No reveles tu resultado. 🎄</p>
+        <button id="hideResult" class="button button-secondary button-full" type="button">Ocultar mi resultado</button>
+      </section>
+      <footer class="page-footer">Tu código es personal. No lo compartas con nadie. <span aria-hidden="true">✦</span></footer>
+    </section>
+
+    <section id="invalidView" class="view" hidden>
+      <div class="panel invalid-panel">
+        <div class="gift-icon" aria-hidden="true">🎄</div>
+        <h1>Este enlace<br><em>no tiene sorteo.</em></h1>
+        <p>Pedile a quien organizó el amigo invisible que te envíe el enlace correcto.</p>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
